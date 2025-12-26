@@ -1,0 +1,76 @@
+====================================
+STOCKY API - TEST RUN LOGS
+Date: 2025-12-25
+====================================
+
+=== SERVER STARTUP ===
+time="2025-12-25T23:52:53+05:30" level=info msg="Starting Stocky API server..."
+time="2025-12-25T23:52:53+05:30" level=info msg="Database connection established"
+time="2025-12-25T23:52:53+05:30" level=info msg="Starting price updater with interval: 1h0m0s"
+time="2025-12-25T23:52:53+05:30" level=info msg="Price update completed"
+time="2025-12-25T23:52:53+05:30" level=info msg="Server listening on :8080"
+
+=== HEALTH CHECK ===
+time="2025-12-25T23:53:33+05:30" level=info msg="Request completed" client_ip="::1" latency="160.416µs" method=GET path=/health status_code=200
+
+=== REWARD CREATION - RELIANCE ===
+time="2025-12-25T23:55:37+05:30" level=info msg="Recording reward transaction" fees=20.3376 reward_id=47ca08ec-dd08-4830-ac43-eaf8d861eb95 stock_value=6052.85725 transaction_id=9ef63e29-e3d3-45e2-978a-395edc6edbd7
+time="2025-12-25T23:55:37+05:30" level=info msg="Reward created successfully" price=2421.1429 quantity=2.5 reward_id=47ca08ec-dd08-4830-ac43-eaf8d861eb95 stock_symbol=RELIANCE user_id=550e8400-e29b-41d4-a716-446655440000
+time="2025-12-25T23:55:37+05:30" level=info msg="Request completed" client_ip="::1" latency=8.740125ms method=POST path=/api/v1/reward status_code=201
+
+=== REWARD CREATION - TCS ===
+time="2025-12-25T23:55:54+05:30" level=info msg="Recording reward transaction" fees=19.4587 reward_id=d8406623-96f8-4215-abbd-840944640e0b stock_value=5791.2714 transaction_id=b07f5371-1d8b-4368-9480-d7b1e18dc7d4
+time="2025-12-25T23:55:54+05:30" level=info msg="Reward created successfully" price=3860.8476 quantity=1.5 reward_id=d8406623-96f8-4215-abbd-840944640e0b stock_symbol=TCS user_id=550e8400-e29b-41d4-a716-446655440000
+time="2025-12-25T23:55:54+05:30" level=info msg="Request completed" client_ip="::1" latency=5.18ms method=POST path=/api/v1/reward status_code=201
+
+=== REWARD CREATION - INFOSYS ===
+time="2025-12-25T23:56:02+05:30" level=info msg="Recording reward transaction" fees=14.6027 reward_id=74543076-c743-4a27-acf2-a4e89c03437e stock_value=4346.0442 transaction_id=f1d372c9-2f47-4385-8d73-00aa0b511119
+time="2025-12-25T23:56:02+05:30" level=info msg="Reward created successfully" price=1448.6814 quantity=3 reward_id=74543076-c743-4a27-acf2-a4e89c03437e stock_symbol=INFOSYS user_id=550e8400-e29b-41d4-a716-446655440000
+time="2025-12-25T23:56:02+05:30" level=info msg="Request completed" client_ip="::1" latency=5.406125ms method=POST path=/api/v1/reward status_code=201
+
+=== GET TODAY'S STOCKS ===
+time="2025-12-25T23:56:42+05:30" level=info msg="Request completed" client_ip="::1" latency=1.35225ms method=GET path=/api/v1/today-stocks/550e8400-e29b-41d4-a716-446655440000 status_code=200
+
+=== GET PORTFOLIO ===
+time="2025-12-25T23:57:12+05:30" level=info msg="Request completed" client_ip="::1" latency=1.971583ms method=GET path=/api/v1/portfolio/550e8400-e29b-41d4-a716-446655440000 status_code=200
+
+=== GET STATS ===
+time="2025-12-25T23:57:52+05:30" level=info msg="Request completed" client_ip="::1" latency=1.629709ms method=GET path=/api/v1/stats/550e8400-e29b-41d4-a716-446655440000 status_code=200
+
+=== GET HISTORICAL INR ===
+time="2025-12-25T23:59:17+05:30" level=info msg="Request completed" client_ip="::1" latency=6.871334ms method=GET path=/api/v1/historical-inr/550e8400-e29b-41d4-a716-446655440000 status_code=200
+
+=== IDEMPOTENCY TEST (Duplicate Request) ===
+time="2025-12-25T23:59:39+05:30" level=info msg="Returning existing reward (idempotent)" idempotency_key=ref-test-001
+time="2025-12-25T23:59:39+05:30" level=info msg="Request completed" client_ip="::1" latency="853.583µs" method=POST path=/api/v1/reward status_code=201
+
+=== ERROR: INVALID STOCK SYMBOL ===
+time="2025-12-25T23:59:42+05:30" level=error msg="Service error" error="stock symbol not found or inactive"
+time="2025-12-25T23:59:42+05:30" level=warning msg="Client error" client_ip="::1" latency="878.542µs" method=POST path=/api/v1/reward status_code=404
+
+=== ERROR: INVALID USER ID ===
+time="2025-12-25T23:59:59+05:30" level=error msg="Portfolio service error" error="failed to verify user: pq: invalid input syntax for type uuid: \"invalid-user-id\""
+time="2025-12-25T23:59:59+05:30" level=error msg="Server error" client_ip="::1" latency="372.583µs" method=GET path=/api/v1/portfolio/invalid-user-id status_code=500
+
+=== ERROR: ZERO QUANTITY ===
+time="2025-12-26T00:02:28+05:30" level=error msg="Service error" error="quantity must be greater than zero"
+time="2025-12-26T00:02:28+05:30" level=warning msg="Client error" client_ip="::1" latency="43.5µs" method=POST path=/api/v1/reward status_code=400
+
+====================================
+SUMMARY
+====================================
+Total Requests: 12
+- Successful (2xx): 9
+- Client Errors (4xx): 2
+- Server Errors (5xx): 1
+
+Rewards Created: 3
+- RELIANCE: 2.5 shares @ 2421.14 INR
+- TCS: 1.5 shares @ 3860.85 INR
+- INFOSYS: 3.0 shares @ 1448.68 INR
+
+Total Portfolio Value: 16,190.17 INR
+Total Fees Incurred: 54.40 INR (Brokerage + STT + GST)
+
+Idempotency: WORKING (duplicate request returned same reward)
+Ledger Entries: 15 (5 per reward)
